@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ food }} Recipe</h2>
+
+<div class="card p-4">
+
+<h4>Ingredients</h4>
+
+<ul>
+
+{% for item in ingredients %}
+<li>{{ item }}</li>
+{% endfor %}
+
+</ul>
+
+<h4>Steps</h4>
+
+<ol>
+
+{% for step in steps %}
+<li>{{ step }}</li>
+{% endfor %}
+
+</ol>
+
+<h4>Voice Instructions</h4>
+
+<audio controls>
+
+<source src="{{ audio }}" type="audio/mpeg">
+
+</audio>
+
+</div>
+
+{% endblock %}

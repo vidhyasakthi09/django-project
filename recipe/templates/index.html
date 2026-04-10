@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center">
+
+<h2>Recipe Voice Generator</h2>
+
+<form method="POST" action="/generate/">
+
+{% csrf_token %}
+
+<input type="text" name="food" class="form-control mt-3" placeholder="Enter Food Name">
+
+<button class="btn btn-primary mt-3">Generate Recipe</button>
+
+</form>
+
+{% if error %}
+<p class="text-danger mt-2">{{ error }}</p>
+{% endif %}
+
+</div>
+
+{% endblock %}
